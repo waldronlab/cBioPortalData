@@ -31,6 +31,15 @@
         studyId = studyId, molecularProfileIds = molecularProfileIds,
         sampleListId = sampleListId, sampleIds = sampleIds, by = by
     )
+    if (!length(expers))
+        stop(
+            "No data found for 'molecularProfileIds': ",
+            paste(molecularProfileIds, collapse = ", "),
+            "\n  Check that the 'sampleIds' (or 'sampleListId') and 'genes'",
+            " (or 'genePanelId') have data in these profiles;",
+            " see 'samplesInSampleLists()'",
+            call. = FALSE
+        )
 
     sampmap <- lapply(expers, function(x) {
         if (length(x)) {

@@ -38,6 +38,27 @@ test_that("getDataByGenes returns empty list when no data found", {
     expect_identical(mols, structure(list(), names = character(0L)))
 })
 
+test_that("cBioPortalData errors when no profile returns data", {
+    skip_if_offline()
+    cbio <- cBioPortal()
+    ## these samples are not in the 'aml_ohsu_2018_rna_seq_mrna' sample list
+    expect_error(
+        suppressWarnings(
+            cBioPortalData(
+                api = cbio,
+                by = "hugoGeneSymbol",
+                studyId = "aml_ohsu_2018",
+                molecularProfileIds = "aml_ohsu_2018_rna_seq_mrna",
+                sampleIds = c(
+                    "aml_ohsu_2018_16-00374", "aml_ohsu_2018_16-00783"
+                ),
+                genePanelId = "Agilent"
+            )
+        ),
+        "No data found for 'molecularProfileIds': aml_ohsu_2018_rna_seq_mrna"
+    )
+})
+
 test_that("queryGeneTable returns a tibble structure", {
     cbio <- cBioPortal()
     feats <- queryGeneTable(api = cbio, by = "hugoGeneSymbol", genes = "ACTB")

@@ -1,3 +1,12 @@
+## Changes in version 2.28.0
+
+### Bug fixes and minor improvements
+
+* `cBioPortalData` stops with an informative error when none of the requested
+`molecularProfileIds` return data (e.g., when the `sampleIds` are not in the
+profile's sample list) instead of the uninformative "'sampleMap' does not have
+required columns" error from `MultiAssayExperiment` (#81, @shbrief)
+
 ## Changes in version 2.26.0
 
 ### New features
