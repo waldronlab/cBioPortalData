@@ -29,7 +29,7 @@
 cBioPortal(
   hostname = getOption("cBioPortalData.hostname", Sys.getenv("CBIOPORTALDATA_HOSTNAME",
     "www.cbioportal.org")),
-  protocol = "https",
+  protocol = c("https", "http"),
   api. = "/api/v2/api-docs",
   token = character()
 )
@@ -157,7 +157,10 @@ then the \code{CBIOPORTALDATA_HOSTNAME} environment variable, and is otherwise
 'www.cbioportal.org'.}
 
 \item{protocol}{\code{character(1)} The internet protocol used to access the
-hostname (default: 'https')}
+hostname, either 'https' (default) or 'http'. A scheme given in a URL
+\code{hostname} (e.g., 'http://...') does not change it; set \code{protocol = "http"} explicitly to connect over http. Over http, a warning is given for
+hosts other than the local machine (e.g., 'localhost:8080'), and sending
+a \code{token} to such hosts is refused because it would not be encrypted.}
 
 \item{api.}{\code{character(1)} The directory location of the API protocol within
 the hostname (default: '/api/v2/api-docs')}

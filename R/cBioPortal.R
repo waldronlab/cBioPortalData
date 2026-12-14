@@ -36,7 +36,11 @@
 #'   'www.cbioportal.org'.
 #'
 #' @param protocol `character(1)` The internet protocol used to access the
-#'   hostname (default: 'https')
+#'   hostname, either 'https' (default) or 'http'. A scheme given in a URL
+#'   `hostname` (e.g., 'http://...') does not change it; set `protocol =
+#'   "http"` explicitly to connect over http. Over http, a warning is given for
+#'   hosts other than the local machine (e.g., 'localhost:8080'), and sending
+#'   a `token` to such hosts is refused because it would not be encrypted.
 #'
 #' @param api. `character(1)` The directory location of the API protocol within
 #'   the hostname (default: '/api/v2/api-docs')
@@ -101,13 +105,21 @@ cBioPortal <- function(
         "cBioPortalData.hostname",
         Sys.getenv("CBIOPORTALDATA_HOSTNAME", "www.cbioportal.org")
     ),
-    protocol = "https",
+    protocol = c("https", "http"),
     api. = "/api/v2/api-docs",
     token = character()
 ) {
+    protocol_given <- !missing(protocol)
+    protocol <- match.arg(protocol)
+    if (!protocol_given && identical(.url_scheme(hostname), "http"))
+        message(
+            "Connecting over https; use 'protocol = \"http\"' to connect",
+            " over http"
+        )
     hostname <- .resolve_hostname(hostname)
     if (!length(token))
         token <- .default_token(hostname)
+    .check_protocol(protocol, hostname, token)
     if (length(token))
         token <- .handle_token(token)
 

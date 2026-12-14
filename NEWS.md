@@ -17,6 +17,10 @@ the `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
 
 ### Bug fixes and minor improvements
 
+* `cBioPortal` only accepts 'https' (default) or 'http' as the `protocol`. A
+URL `hostname` starting with 'http://' still connects over https; http must be
+requested with `protocol = "http"`. Over http, hosts other than the local
+machine give a warning, and sending them a data access token is refused.
 * `cBioPortal` errors informatively when an instance requires a data access
 token or when the `hostname` serves a web page instead of the API
 * `molecularProfiles` and `genePanels` return empty tables with the expected
