@@ -3,6 +3,13 @@
     sampleListId, sampleIds
 ) {
     molProfs <- molecularProfiles(api = api, studyId = studyId)
+    if (!nrow(molProfs))
+        stop(
+            "No molecular profiles found for 'studyId': ", studyId,
+            "\n  The study may only provide clinical data;",
+            " see 'clinicalData()'",
+            call. = FALSE
+        )
     ## structural variant and generic assay data are not indexed by gene;
     ## see structuralVariantData() and genericAssayData()
     notByGene <- molProfs[

@@ -28,8 +28,12 @@
 #'
 #' @param api An API object of class `cBioPortal` from the `cBioPortal` function
 #'
-#' @param hostname `character(1)` The internet location of the service (default:
-#'   'www.cbioportal.org')
+#' @param hostname `character(1)` The internet location of the service or the
+#'   short name of a known portal from [cBioPortalList()], e.g., `"genie"` or
+#'   `"jax"`. A URL such as `"https://www.cbioportal.org/"` is reduced to its
+#'   hostname. The default is taken from the `cBioPortalData.hostname` option,
+#'   then the `CBIOPORTALDATA_HOSTNAME` environment variable, and is otherwise
+#'   'www.cbioportal.org'.
 #'
 #' @param protocol `character(1)` The internet protocol used to access the
 #'   hostname (default: 'https')
@@ -38,7 +42,10 @@
 #'   the hostname (default: '/api/v2/api-docs')
 #'
 #' @param token `character(1)` The Authorization Bearer token e.g.,
-#'   "63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file.
+#'   "63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file. When not
+#'   given for a known portal (see [cBioPortalList()]), the
+#'   `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable is used if set, e.g.,
+#'   `CBIOPORTALDATA_TOKEN_GENIE`.
 #'
 #' @param studyId `character(1)` Indicates the "studyId" as taken from
 #'   `getStudies`
@@ -76,16 +83,29 @@
 #'
 #' @importFrom AnVIL Service
 #'
+#' @seealso [cBioPortalList()] for the list of known portals
+#'
 #' @examples
 #' cbio <- cBioPortal()
 #'
+#' ## connect to a known portal by its short name
+#' \donttest{
+#' jax <- cBioPortal("jax")
+#' }
+#'
 #' @export
 cBioPortal <- function(
-    hostname = "www.cbioportal.org",
+    hostname = getOption(
+        "cBioPortalData.hostname",
+        Sys.getenv("CBIOPORTALDATA_HOSTNAME", "www.cbioportal.org")
+    ),
     protocol = "https",
     api. = "/api/v2/api-docs",
     token = character()
 ) {
+    hostname <- .resolve_hostname(hostname)
+    if (!length(token))
+        token <- .default_token(hostname)
     if (length(token))
         token <- .handle_token(token)
 
@@ -96,7 +116,7 @@ cBioPortal <- function(
     ## the API specification may require authentication
     if (length(token))
         config <- c(config, httr::add_headers(.headers = token))
-    service <- withCallingHandlers({
+    service <- tryCatch(withCallingHandlers({
         ## build the service from the live API specification
         Service(
             service = "cBioPortal",
@@ -112,7 +132,7 @@ cBioPortal <- function(
         if (!grepl("incomplete final line", w))
             warning(w)
         invokeRestart("muffleWarning")
-    })
+    }), error = function(e) .api_error(e, hostname, protocol, token))
     .cBioPortal(
         service, api_header = token
     )
@@ -253,10 +273,15 @@ molecularProfiles <- function(api, studyId = NA_character_,
         studyId = studyId, projection = projection
     )
     cmols <- httr::content(mols)
-    if (projection %in% c("SUMMARY", "ID"))
-        dplyr::bind_rows(cmols)
-    else
-        cmols
+    if (!projection %in% c("SUMMARY", "ID"))
+        return(cmols)
+    if (!length(cmols))
+        return(tibble::tibble(
+            molecularProfileId = character(0L),
+            molecularAlterationType = character(0L),
+            studyId = character(0L)
+        ))
+    dplyr::bind_rows(cmols)
 }
 
 .sampleMolIds <- function(molecularProfileIds, sampleIds)
@@ -838,7 +863,12 @@ genePanels <- function(api) {
     if (missing(api))
         stop("Provide a valid 'api' from 'cBioPortal()'")
 
-    .invoke_bind(api, "getAllGenePanelsUsingGET")
+    panels <- .invoke_bind(api, "getAllGenePanelsUsingGET")
+    if (!nrow(panels))
+        panels <- tibble::tibble(
+            genePanelId = character(0L), description = character(0L)
+        )
+    panels
 }
 
 #' @rdname cBioPortal

@@ -27,7 +27,8 @@
 \title{The R interface to the cBioPortal API Data Service}
 \usage{
 cBioPortal(
-  hostname = "www.cbioportal.org",
+  hostname = getOption("cBioPortalData.hostname", Sys.getenv("CBIOPORTALDATA_HOSTNAME",
+    "www.cbioportal.org")),
   protocol = "https",
   api. = "/api/v2/api-docs",
   token = character()
@@ -148,8 +149,12 @@ getDataByGenes(
 )
 }
 \arguments{
-\item{hostname}{\code{character(1)} The internet location of the service (default:
-'www.cbioportal.org')}
+\item{hostname}{\code{character(1)} The internet location of the service or the
+short name of a known portal from \code{\link[=cBioPortalList]{cBioPortalList()}}, e.g., \code{"genie"} or
+\code{"jax"}. A URL such as \code{"https://www.cbioportal.org/"} is reduced to its
+hostname. The default is taken from the \code{cBioPortalData.hostname} option,
+then the \code{CBIOPORTALDATA_HOSTNAME} environment variable, and is otherwise
+'www.cbioportal.org'.}
 
 \item{protocol}{\code{character(1)} The internet protocol used to access the
 hostname (default: 'https')}
@@ -158,7 +163,10 @@ hostname (default: 'https')}
 the hostname (default: '/api/v2/api-docs')}
 
 \item{token}{\code{character(1)} The Authorization Bearer token e.g.,
-"63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file.}
+"63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file. When not
+given for a known portal (see \code{\link[=cBioPortalList]{cBioPortalList()}}), the
+\verb{CBIOPORTALDATA_TOKEN_<PORTAL>} environment variable is used if set, e.g.,
+\code{CBIOPORTALDATA_TOKEN_GENIE}.}
 
 \item{api}{An API object of class \code{cBioPortal} from the \code{cBioPortal} function}
 
@@ -408,6 +416,11 @@ provided.
 \examples{
 cbio <- cBioPortal()
 
+## connect to a known portal by its short name
+\donttest{
+jax <- cBioPortal("jax")
+}
+
 getStudies(api = cbio)
 
 clinicalData(cbio, "acc_tcga")
@@ -496,4 +509,7 @@ getDataByGenes(
     sampleListId = "acc_tcga_rna_seq_v2_mrna"
 )
 
+}
+\seealso{
+\code{\link[=cBioPortalList]{cBioPortalList()}} for the list of known portals
 }

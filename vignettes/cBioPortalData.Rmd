@@ -152,6 +152,52 @@ Note. To avoid overloading the API service, the API was designed to only query
 a part of the study data. Therefore, the user is required to enter either a set
 of genes of interest or a gene panel identifier.
 
+### Working with other cBioPortal instances
+
+Besides the public portal at <https://www.cbioportal.org>, several groups host
+their own cBioPortal instances. `cBioPortalList()` lists the ones known to the
+package along with their API hostnames and whether they require a data access
+token:
+
+```{r portallist}
+cBioPortalList()
+```
+
+Pass the short name from the `portal` column (or any full hostname) to
+`cBioPortal()`. The resulting API object works with all of the functions in the
+package, e.g., to obtain data from the JAX patient-derived xenograft portal:
+
+```{r otherportal, eval=FALSE}
+jax <- cBioPortal("jax")
+getStudies(jax)
+pptc <- cBioPortalData(
+    api = jax,
+    studyId = "pptc_2019",
+    genes = c("TP53", "KRAS", "EGFR"),
+    by = "hugoGeneSymbol"
+)
+```
+
+Instances such as AACR Project GENIE (`"genie"`) and Kids First PedcBioPortal
+(`"kidsfirst"`) require a data access token. Download it from the instance's
+`/webAPI` page (e.g., <https://genie.cbioportal.org/webAPI>) and pass the token
+or the path to the downloaded file as `token`. Alternatively, set the
+`CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable, e.g., in your `.Renviron`
+file, so that the token does not appear in your scripts:
+
+```{r genie, eval=FALSE}
+## in .Renviron: CBIOPORTALDATA_TOKEN_GENIE=<your token>
+genie <- cBioPortal("genie")
+```
+
+To use another instance by default, set the `cBioPortalData.hostname` option
+or the `CBIOPORTALDATA_HOSTNAME` environment variable, e.g.,
+`options(cBioPortalData.hostname = "jax")`.
+
+Note that `cBioDataPack` only downloads study tarballs for the public portal
+and that the build reports from `getStudies(..., buildReport = TRUE)` only
+apply to it.
+
 ## Considerations
 
 Note that `cBioPortalData` and `cBioDataPack` obtain data diligently curated
