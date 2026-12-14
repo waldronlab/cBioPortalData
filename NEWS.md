@@ -1,5 +1,15 @@
 ## Changes in version 2.28.0
 
+### Behaviour changes
+
+* `cBioPortal` now verifies the TLS certificate of the host. Previously,
+verification was turned off (`ssl_verifypeer = 0`), which left connections and
+data access tokens open to interception. For self-hosted instances with
+self-signed or internal certificates, set
+`options(cBioPortalData.ssl_verify = FALSE)` to turn verification off (with a
+warning). Because the connection settings are part of the API object, data
+previously cached by `cBioPortalData` is downloaded again once.
+
 ### New features
 
 * Add `cBioPortalList` to list known cBioPortal instances ('msk', 'genie',

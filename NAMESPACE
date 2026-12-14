@@ -41,7 +41,8 @@ importFrom(AnVIL,
 )
 importFrom(BiocBaseUtils,
   checkInstalled,
-  isScalarCharacter
+  isScalarCharacter,
+  isTRUEorFALSE
 )
 importFrom(BiocFileCache,
   BiocFileCache,

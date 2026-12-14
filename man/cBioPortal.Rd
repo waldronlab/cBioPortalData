@@ -245,6 +245,17 @@ the API with individual calls. Many of the functions here are listed for
 documentation purposes and are recommended for advanced usage only. Users
 should only need to use the \code{cBioPortalData} main function to obtain data.
 }
+\section{Certificate verification}{
+
+\code{cBioPortal()} verifies the TLS certificate of the host it connects to
+over https. For a self-hosted instance with a self-signed or internal
+certificate, verification can be turned off with
+\code{options(cBioPortalData.ssl_verify = FALSE)}; a warning is given each time
+an API object is created this way. Turning verification off exposes the
+connection, including any \code{token}, to interception, so use it only for
+hosts you trust.
+}
+
 \section{API Metadata}{
 
 \itemize{
