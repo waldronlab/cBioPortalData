@@ -1,6 +1,6 @@
 ## Changes in version 2.28.0
 
-### Behaviour changes
+### Significant user-visible changes
 
 * `cBioPortal` now verifies the TLS certificate of the host. Previously,
 verification was turned off (`ssl_verifypeer = 0`), which left connections and
@@ -9,6 +9,10 @@ self-signed or internal certificates, set
 `options(cBioPortalData.ssl_verify = FALSE)` to turn verification off (with a
 warning). Because the connection settings are part of the API object, data
 previously cached by `cBioPortalData` is downloaded again once.
+* `cBioPortal` only accepts 'https' (default) or 'http' as the `protocol`. A
+URL `hostname` starting with 'http://' still connects over https; http must be
+requested with `protocol = "http"`. Over http, hosts other than the local
+machine give a warning, and sending them a data access token is refused.
 
 ### New features
 
@@ -27,10 +31,6 @@ the `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
 
 ### Bug fixes and minor improvements
 
-* `cBioPortal` only accepts 'https' (default) or 'http' as the `protocol`. A
-URL `hostname` starting with 'http://' still connects over https; http must be
-requested with `protocol = "http"`. Over http, hosts other than the local
-machine give a warning, and sending them a data access token is refused.
 * `cBioPortal` errors informatively when an instance requires a data access
 token or when the `hostname` serves a web page instead of the API
 * `molecularProfiles` and `genePanels` return empty tables with the expected
@@ -40,6 +40,9 @@ informatively for studies without molecular profiles
 `molecularProfileIds` return data (e.g., when the `sampleIds` are not in the
 profile's sample list) instead of the uninformative "'sampleMap' does not have
 required columns" error from `MultiAssayExperiment` (#81, @shbrief)
+* Add a vignette section and a README section on connecting to other
+cBioPortal instances with `cBioPortalList` and storing data access tokens with
+`keyring`
 
 ## Changes in version 2.26.0
 
