@@ -511,6 +511,10 @@ loadStudy <- function(
 #' option with `getOption("cBio_URL", "https://some.url.com/")` before running
 #' the function.
 #'
+#' Study tarballs are only available for studies on the public cBioPortal
+#' (<https://www.cbioportal.org>). For other instances listed in
+#' [cBioPortalList()], use [cBioPortalData()] with the corresponding API object.
+#'
 #' @inheritParams downloadStudy
 #' @inheritParams cBioPortalData
 #'

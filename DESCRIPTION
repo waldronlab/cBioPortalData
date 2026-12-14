@@ -62,4 +62,5 @@ Collate:
     'cBioPortalData-pkg.R'
     'cBioPortalData.R'
     'cache.R'
-Config/roxygen2/version: 8.1.1
+    'portals.R'
+Config/roxygen2/version: 8.1.2

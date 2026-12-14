@@ -1,7 +1,25 @@
 ## Changes in version 2.28.0
 
+### New features
+
+* Add `cBioPortalList` to list known cBioPortal instances ('msk', 'genie',
+'ccdi', 'jax', and 'kidsfirst') and their API hostnames
+* `cBioPortal` accepts a short portal name from `cBioPortalList` (e.g.,
+`cBioPortal("jax")`) or a URL as the `hostname`. A known instance's website
+(e.g., 'cbioportal.ccdi.cancer.gov') resolves to its API host.
+* The default `hostname` can be set with the `cBioPortalData.hostname` option
+or the `CBIOPORTALDATA_HOSTNAME` environment variable
+* `cBioPortal` reads the data access token for a known instance from the
+`CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
+`CBIOPORTALDATA_TOKEN_GENIE`) when `token` is not given
+
 ### Bug fixes and minor improvements
 
+* `cBioPortal` errors informatively when an instance requires a data access
+token or when the `hostname` serves a web page instead of the API
+* `molecularProfiles` and `genePanels` return empty tables with the expected
+columns when the study or instance has none; `cBioPortalData` errors
+informatively for studies without molecular profiles
 * `cBioPortalData` stops with an informative error when none of the requested
 `molecularProfileIds` return data (e.g., when the `sampleIds` are not in the
 profile's sample list) instead of the uninformative "'sampleMap' does not have

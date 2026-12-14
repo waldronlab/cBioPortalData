@@ -77,6 +77,10 @@ See the URL using \code{cBioPortalData:::.CBIOPORTAL_DATA_URL}. This can be
 changed if there are mirrors that host this data by setting the \code{cBio_URL}
 option with \code{getOption("cBio_URL", "https://some.url.com/")} before running
 the function.
+
+Study tarballs are only available for studies on the public cBioPortal
+(\url{https://www.cbioportal.org}). For other instances listed in
+\code{\link[=cBioPortalList]{cBioPortalList()}}, use \code{\link[=cBioPortalData]{cBioPortalData()}} with the corresponding API object.
 }
 
 \examples{
