@@ -45,6 +45,7 @@ test_that(".resolve_hostname handles short names, URLs, and websites", {
 })
 
 test_that(".default_token reads only the matching portal variable", {
+    local_mocked_bindings(.keyring_token = function(username) character())
     local_envvar(
         CBIOPORTALDATA_TOKEN_GENIE = "abc", CBIOPORTALDATA_TOKEN_KIDSFIRST = ""
     )
@@ -56,6 +57,48 @@ test_that(".default_token reads only the matching portal variable", {
     expect_identical(.default_token("my.example.org"), character())
 })
 
+test_that(".default_token falls back to the keyring", {
+    users <- character()
+    local_mocked_bindings(.keyring_token = function(username) {
+        users <<- c(users, username)
+        paste0("key-", username)
+    })
+    local_envvar(
+        CBIOPORTALDATA_TOKEN_GENIE = "env", CBIOPORTALDATA_TOKEN_KIDSFIRST = ""
+    )
+    ## environment variable takes precedence
+    expect_identical(.default_token("genie.cbioportal.org"), "env")
+    expect_identical(
+        .default_token("pedcbioportal.kidsfirstdrc.org"), "key-kidsfirst"
+    )
+    expect_identical(.default_token("my.example.org"), "key-my.example.org")
+    ## open instances never touch the keyring
+    expect_identical(.default_token("www.cbioportal.org"), character())
+    expect_identical(.default_token("cbioportal.informatics.jax.org"),
+        character())
+    expect_identical(users, c("kidsfirst", "my.example.org"))
+})
+
+test_that(".keyring_token returns stored keys and nothing otherwise", {
+    skip_if_not_installed("keyring")
+    local_mocked_bindings(
+        key_list = function(service, ...) {
+            expect_identical(service, "cBioPortalData")
+            data.frame(service = service, username = "genie")
+        },
+        key_get = function(service, username, ...) "secret",
+        .package = "keyring"
+    )
+    expect_identical(.keyring_token("genie"), "secret")
+    expect_identical(.keyring_token("kidsfirst"), character())
+
+    local_mocked_bindings(
+        key_list = function(...) stop("no keyring backend"),
+        .package = "keyring"
+    )
+    expect_identical(.keyring_token("genie"), character())
+})
+
 test_that(".api_error gives informative messages", {
     err401 <- structure(
         class = c("http_401", "http_400", "http_error", "error", "condition"),
@@ -63,7 +106,14 @@ test_that(".api_error gives informative messages", {
     )
     expect_error(
         .api_error(err401, "genie.cbioportal.org", "https", character()),
-        "token is required.*genie.cbioportal.org/webAPI.*CBIOPORTALDATA_TOKEN_GENIE"
+        paste0(
+            "token is required.*genie.cbioportal.org/webAPI.*",
+            "key_set\\(\"cBioPortalData\", \"genie\"\\)"
+        )
+    )
+    expect_error(
+        .api_error(err401, "my.example.org", "https", character()),
+        "my.example.org/webAPI.*key_set\\(\"cBioPortalData\", \"my.example.org\"\\)"
     )
     expect_error(
         .api_error(err401, "genie.cbioportal.org", "https", "x"),
@@ -100,6 +150,7 @@ test_that("cBioPortal errors informatively without a token", {
     skip_if_offline()
     skip_on_bioc()
     local_envvar(CBIOPORTALDATA_TOKEN_GENIE = "")
+    local_mocked_bindings(.keyring_token = function(username) character())
 
     expect_error(cBioPortal("genie"), "token is required")
 })

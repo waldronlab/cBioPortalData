@@ -164,9 +164,11 @@ the hostname (default: '/api/v2/api-docs')}
 
 \item{token}{\code{character(1)} The Authorization Bearer token e.g.,
 "63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file. When not
-given for a known portal (see \code{\link[=cBioPortalList]{cBioPortalList()}}), the
-\verb{CBIOPORTALDATA_TOKEN_<PORTAL>} environment variable is used if set, e.g.,
-\code{CBIOPORTALDATA_TOKEN_GENIE}.}
+given, the token is taken from the \verb{CBIOPORTALDATA_TOKEN_<PORTAL>}
+environment variable (for known portals, e.g.,
+\code{CBIOPORTALDATA_TOKEN_GENIE}) or from the system credential store via the
+\code{keyring} package. Storing the token with \code{keyring} is recommended; see
+\code{\link[=cBioPortalList]{cBioPortalList()}} for details.}
 
 \item{api}{An API object of class \code{cBioPortal} from the \code{cBioPortal} function}
 

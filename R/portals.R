@@ -35,10 +35,23 @@
 #'
 #' @details Instances with `token = TRUE` require a data access token. Download
 #'   one from the instance's web API page (e.g.,
-#'   <https://genie.cbioportal.org/webAPI>) and either pass it (or the path to
-#'   the downloaded file) as the `token` argument to [cBioPortal()] or set the
-#'   `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable, e.g.,
-#'   `CBIOPORTALDATA_TOKEN_GENIE`.
+#'   <https://genie.cbioportal.org/webAPI>) and store it in your operating
+#'   system's credential store with the `keyring` package, using
+#'   `"cBioPortalData"` as the service and the short portal name as the
+#'   username:
+#'
+#'   ```
+#'   keyring::key_set("cBioPortalData", "genie")
+#'   ```
+#'
+#'   [cBioPortal()] then retrieves the token automatically. For instances not
+#'   listed here, use the hostname as the username. The downloaded token file
+#'   is plain text; delete it once the token is stored.
+#'
+#'   For non-interactive use (e.g., continuous integration), the token can
+#'   instead be provided in the `CBIOPORTALDATA_TOKEN_<PORTAL>` environment
+#'   variable, e.g., `CBIOPORTALDATA_TOKEN_GENIE`, which takes precedence over
+#'   the keyring.
 #'
 #'   The `hostname` column gives the host serving the API, which may differ
 #'   from the `website` users browse to (e.g., CCDI).
@@ -95,24 +108,52 @@ cBioPortalList <- function() {
     hostname
 }
 
+.KEYRING_SERVICE <- "cBioPortalData"
+
+## keyring username: the short portal name for known instances, otherwise the
+## hostname
+.token_user <- function(hostname) {
+    row <- .portal_row(hostname)
+    if (is.null(row)) hostname else row[["portal"]]
+}
+
+.keyring_token <- function(username) {
+    if (!requireNamespace("keyring", quietly = TRUE))
+        return(character())
+    tryCatch({
+        keys <- keyring::key_list(service = .KEYRING_SERVICE)
+        if (username %in% keys[["username"]])
+            keyring::key_get(.KEYRING_SERVICE, username = username)
+        else
+            character()
+    }, error = function(e) character())
+}
+
 .default_token <- function(hostname) {
     row <- .portal_row(hostname)
-    if (is.null(row))
-        return(character())
-    token <- Sys.getenv(paste0("CBIOPORTALDATA_TOKEN_", toupper(row[["portal"]])))
-    if (nzchar(token)) token else character()
+    if (!is.null(row)) {
+        token <- Sys.getenv(
+            paste0("CBIOPORTALDATA_TOKEN_", toupper(row[["portal"]]))
+        )
+        if (nzchar(token))
+            return(token)
+        ## avoid keyring access (and unlock prompts) for open instances
+        if (!row[["token"]])
+            return(character())
+    }
+    .keyring_token(.token_user(hostname))
 }
 
 .api_error <- function(err, hostname, protocol, token) {
     row <- .portal_row(hostname)
     if (inherits(err, c("http_401", "http_403"))) {
         what <- if (length(token)) "was not accepted" else "is required"
-        hint <- if (!is.null(row))
-            paste0(
-                "\n  Download one at ", protocol, "://", row[["website"]],
-                "/webAPI and pass it as 'token' or set ",
-                "'CBIOPORTALDATA_TOKEN_", toupper(row[["portal"]]), "'"
-            )
+        website <- if (is.null(row)) hostname else row[["website"]]
+        hint <- paste0(
+            "\n  Download one at ", protocol, "://", website, "/webAPI",
+            " and store it with:\n    keyring::key_set(\"",
+            .KEYRING_SERVICE, "\", \"", .token_user(hostname), "\")"
+        )
         stop(
             "A data access token ", what, " for '", hostname, "'", hint,
             call. = FALSE
