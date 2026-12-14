@@ -9,9 +9,11 @@
 (e.g., 'cbioportal.ccdi.cancer.gov') resolves to its API host.
 * The default `hostname` can be set with the `cBioPortalData.hostname` option
 or the `CBIOPORTALDATA_HOSTNAME` environment variable
-* `cBioPortal` reads the data access token for a known instance from the
-`CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
-`CBIOPORTALDATA_TOKEN_GENIE`) when `token` is not given
+* When `token` is not given, `cBioPortal` retrieves the data access token
+from the system credential store via `keyring` (e.g., after
+`keyring::key_set("cBioPortalData", "genie")`) or, for known instances, from
+the `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
+`CBIOPORTALDATA_TOKEN_GENIE`)
 
 ### Bug fixes and minor improvements
 

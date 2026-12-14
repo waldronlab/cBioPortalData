@@ -21,10 +21,22 @@ giving their full hostname.
 \details{
 Instances with \code{token = TRUE} require a data access token. Download
 one from the instance's web API page (e.g.,
-\url{https://genie.cbioportal.org/webAPI}) and either pass it (or the path to
-the downloaded file) as the \code{token} argument to \code{\link[=cBioPortal]{cBioPortal()}} or set the
-\verb{CBIOPORTALDATA_TOKEN_<PORTAL>} environment variable, e.g.,
-\code{CBIOPORTALDATA_TOKEN_GENIE}.
+\url{https://genie.cbioportal.org/webAPI}) and store it in your operating
+system's credential store with the \code{keyring} package, using
+\code{"cBioPortalData"} as the service and the short portal name as the
+username:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{keyring::key_set("cBioPortalData", "genie")
+}\if{html}{\out{</div>}}
+
+\code{\link[=cBioPortal]{cBioPortal()}} then retrieves the token automatically. For instances not
+listed here, use the hostname as the username. The downloaded token file
+is plain text; delete it once the token is stored.
+
+For non-interactive use (e.g., continuous integration), the token can
+instead be provided in the \verb{CBIOPORTALDATA_TOKEN_<PORTAL>} environment
+variable, e.g., \code{CBIOPORTALDATA_TOKEN_GENIE}, which takes precedence over
+the keyring.
 
 The \code{hostname} column gives the host serving the API, which may differ
 from the \code{website} users browse to (e.g., CCDI).

@@ -41,6 +41,7 @@ Imports:
 Suggests:
     BiocStyle,
     jsonlite,
+    keyring,
     knitr,
     survival,
     survminer,

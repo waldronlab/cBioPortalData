@@ -43,9 +43,11 @@
 #'
 #' @param token `character(1)` The Authorization Bearer token e.g.,
 #'   "63eba81c-2591-4e15-9d1c-fb6e8e51e35d" or a path to text file. When not
-#'   given for a known portal (see [cBioPortalList()]), the
-#'   `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable is used if set, e.g.,
-#'   `CBIOPORTALDATA_TOKEN_GENIE`.
+#'   given, the token is taken from the `CBIOPORTALDATA_TOKEN_<PORTAL>`
+#'   environment variable (for known portals, e.g.,
+#'   `CBIOPORTALDATA_TOKEN_GENIE`) or from the system credential store via the
+#'   `keyring` package. Storing the token with `keyring` is recommended; see
+#'   [cBioPortalList()] for details.
 #'
 #' @param studyId `character(1)` Indicates the "studyId" as taken from
 #'   `getStudies`
