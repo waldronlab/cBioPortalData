@@ -40,6 +40,14 @@ test_that(".resolve_hostname handles short names, URLs, and websites", {
         "cbioportal-api.ccdi.cancer.gov"
     )
     expect_identical(res, "cbioportal-api.ccdi.cancer.gov")
+    expect_identical(.resolve_hostname("localhost:8080"), "localhost:8080")
+    expect_identical(.resolve_hostname("localhost"), "localhost")
+    expect_identical(
+        .resolve_hostname("http://localhost:8080/api"), "localhost:8080"
+    )
+    expect_identical(
+        .resolve_hostname("my.example.org:8443"), "my.example.org:8443"
+    )
     expect_error(.resolve_hostname("nope"), "Unknown portal")
     expect_error(.resolve_hostname(c("msk", "jax")), "single string")
 })

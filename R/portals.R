@@ -87,17 +87,20 @@ cBioPortalList <- function() {
     hostname <- sub("^[A-Za-z]+://", "", hostname)
     hostname <- sub("/.*$", "", hostname)
     portals <- cBioPortalList()
-    if (!grepl(".", hostname, fixed = TRUE)) {
-        hit <- match(tolower(hostname), portals[["portal"]])
-        if (is.na(hit))
-            stop(
-                "Unknown portal '", hostname, "'; use one of: ",
-                paste(portals[["portal"]], collapse = ", "),
-                " or a full hostname",
-                call. = FALSE
-            )
+    hit <- match(tolower(hostname), portals[["portal"]])
+    if (!is.na(hit))
         return(portals[["hostname"]][hit])
-    }
+    ## a dot or a port (e.g., 'localhost:8080') marks a hostname; otherwise,
+    ## the value is likely a mistyped short portal name
+    is_host <- grepl("[.:]", hostname) ||
+        identical(tolower(hostname), "localhost")
+    if (!is_host)
+        stop(
+            "Unknown portal '", hostname, "'; use one of: ",
+            paste(portals[["portal"]], collapse = ", "),
+            " or a full hostname",
+            call. = FALSE
+        )
     row <- .portal_row(hostname)
     if (!is.null(row) && !identical(row[["hostname"]], hostname)) {
         message(
