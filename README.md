@@ -29,6 +29,8 @@ objects into Bioconductor. Some of the features of the package include:
     packaged data.
 5.  It also provides automatic local caching, thanks to
     *[BiocFileCache](https://bioconductor.org/packages/3.19/BiocFileCache)*
+6.  It connects to other cBioPortal instances, such as AACR Project
+    GENIE, through the same functions; see `cBioPortalList()`.
 
 ## MultiAssayExperiment Cheatsheet
 
@@ -130,6 +132,30 @@ gbm
 #>  assays() - convert ExperimentList to a SimpleList of matrices
 #>  exportClass() - save data to flat files
 ```
+
+### Other cBioPortal Instances
+
+Besides <https://www.cbioportal.org>, the API service works with other
+cBioPortal instances, such as AACR Project GENIE, the Childhood Cancer Data
+Initiative (CCDI) portal, the JAX patient-derived xenograft (PDX) portal, and
+Kids First PedcBioPortal. `cBioPortalList()` lists the known instances. Pass a
+short name from its `portal` column, or any hostname, to `cBioPortal()` and use
+the resulting object with the same functions:
+
+``` r
+cBioPortalList()
+
+jax <- cBioPortal("jax")
+pptc <- cBioPortalData(
+    api = jax, studyId = "pptc_2019",
+    genes = c("TP53", "KRAS", "EGFR"), by = "hugoGeneSymbol"
+)
+```
+
+GENIE (`"genie"`) and Kids First (`"kidsfirst"`) require a data access token.
+Store it once in your system credential store with
+`keyring::key_set("cBioPortalData", "genie")`, and `cBioPortal("genie")` will
+use it. See the package vignette for details.
 
 ### Packaged Data Service
 
