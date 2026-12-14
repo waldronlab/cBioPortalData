@@ -171,6 +171,8 @@ cBioPortal <- function(
             " intercepted",
             call. = FALSE
         )
+    ## when verifying, 1L and 2L match libcurl's defaults; they are set
+    ## explicitly for clarity and so the option can turn both checks off
     httr::config(
         ssl_verifypeer = as.integer(verify),
         ssl_verifyhost = if (verify) 2L else 0L,
