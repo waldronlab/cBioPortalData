@@ -89,6 +89,15 @@
 #'
 #' @importFrom AnVIL Service
 #'
+#' @section Certificate verification:
+#'   `cBioPortal()` verifies the TLS certificate of the host it connects to
+#'   over https. For a self-hosted instance with a self-signed or internal
+#'   certificate, verification can be turned off with
+#'   `options(cBioPortalData.ssl_verify = FALSE)`; a warning is given each time
+#'   an API object is created this way. Turning verification off exposes the
+#'   connection, including any `token`, to interception, so use it only for
+#'   hosts you trust.
+#'
 #' @seealso [cBioPortalList()] for the list of known portals
 #'
 #' @examples
@@ -124,9 +133,7 @@ cBioPortal <- function(
         token <- .handle_token(token)
 
     apiUrl <- paste0(protocol, "://", hostname, api.)
-    config <- httr::config(
-        ssl_verifypeer = 0L, ssl_verifyhost = 0L, http_version = 0L
-    )
+    config <- .ssl_config()
     ## the API specification may require authentication
     if (length(token))
         config <- c(config, httr::add_headers(.headers = token))
@@ -149,6 +156,25 @@ cBioPortal <- function(
     }), error = function(e) .api_error(e, hostname, protocol, token))
     .cBioPortal(
         service, api_header = token
+    )
+}
+
+#' @importFrom BiocBaseUtils isTRUEorFALSE
+.ssl_config <- function() {
+    verify <- getOption("cBioPortalData.ssl_verify", TRUE)
+    if (!isTRUEorFALSE(verify))
+        stop("The 'cBioPortalData.ssl_verify' option must be TRUE or FALSE")
+    if (!verify)
+        warning(
+            "TLS certificate verification is disabled by the",
+            " 'cBioPortalData.ssl_verify' option; the connection can be",
+            " intercepted",
+            call. = FALSE
+        )
+    httr::config(
+        ssl_verifypeer = as.integer(verify),
+        ssl_verifyhost = if (verify) 2L else 0L,
+        http_version = 0L
     )
 }
 

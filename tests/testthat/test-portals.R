@@ -254,3 +254,26 @@ test_that("cBioPortal keeps https unless http is requested", {
     ## no connection was attempted for the refused calls
     expect_length(urls, 4L)
 })
+
+test_that(".ssl_config verifies certificates unless turned off", {
+    opts <- httr::config(ssl_verifypeer = 1L, ssl_verifyhost = 2L)$options
+    expect_identical(.ssl_config()$options[names(opts)], opts)
+
+    old_opts <- options(cBioPortalData.ssl_verify = FALSE)
+    on.exit(options(old_opts), add = TRUE)
+    expect_warning(cfg <- .ssl_config(), "verification is disabled")
+    expect_identical(cfg$options[["ssl_verifypeer"]], 0L)
+    expect_identical(cfg$options[["ssl_verifyhost"]], 0L)
+
+    options(cBioPortalData.ssl_verify = "no")
+    expect_error(.ssl_config(), "must be TRUE or FALSE")
+})
+
+test_that("cBioPortal connects with certificate verification", {
+    skip_if_offline()
+    skip_on_bioc()
+
+    api <- cBioPortal()
+    expect_identical(api@config$options[["ssl_verifypeer"]], 1L)
+    expect_gt(nrow(getStudies(api)), 0L)
+})
