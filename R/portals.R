@@ -111,6 +111,39 @@ cBioPortalList <- function() {
     hostname
 }
 
+.url_scheme <- function(x) {
+    scheme <- regmatches(x, regexpr("^[A-Za-z][A-Za-z0-9+.-]*(?=://)", x,
+        perl = TRUE))
+    tolower(scheme)
+}
+
+.is_local_host <- function(hostname) {
+    host <- tolower(hostname)
+    if (startsWith(host, "["))
+        ## IPv6 literal, optionally with a port, e.g., '[::1]:8080'
+        host <- sub("^\\[([^]]*)\\].*$", "\\1", host)
+    else if (!identical(host, "::1"))
+        host <- sub(":[0-9]+$", "", host)
+    host %in% c("localhost", "127.0.0.1", "::1")
+}
+
+.check_protocol <- function(protocol, hostname, token) {
+    if (!identical(protocol, "http") || .is_local_host(hostname))
+        return(invisible())
+    if (length(token))
+        stop(
+            "Refusing to send a data access token to '", hostname,
+            "' over http; it would not be encrypted. Use the default",
+            " 'protocol = \"https\"'",
+            call. = FALSE
+        )
+    warning(
+        "Connecting to '", hostname, "' over http; the connection is not",
+        " encrypted. Use the default 'protocol = \"https\"' when possible",
+        call. = FALSE
+    )
+}
+
 .KEYRING_SERVICE <- "cBioPortalData"
 
 ## keyring username: the short portal name for known instances, otherwise the

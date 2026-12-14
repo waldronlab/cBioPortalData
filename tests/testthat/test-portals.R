@@ -183,3 +183,74 @@ test_that("empty molecular profiles and gene panels have columns", {
     ccdi <- cBioPortal("ccdi")
     expect_true("genePanelId" %in% names(genePanels(ccdi)))
 })
+
+test_that(".url_scheme and .is_local_host parse their input", {
+    expect_identical(.url_scheme("http://localhost:8080"), "http")
+    expect_identical(.url_scheme("HTTPS://www.cbioportal.org"), "https")
+    expect_identical(.url_scheme("localhost:8080"), character())
+
+    local <- c("localhost", "LOCALHOST:8080", "127.0.0.1", "127.0.0.1:8080",
+        "::1", "[::1]", "[::1]:8080")
+    for (host in local)
+        expect_true(.is_local_host(host), info = host)
+    remote <- c("www.cbioportal.org", "localhost.example.org", "10.0.0.5",
+        "my.lab.org:8080", "127.0.0.1.example.org")
+    for (host in remote)
+        expect_false(.is_local_host(host), info = host)
+})
+
+test_that(".check_protocol allows https and local http only", {
+    expect_silent(.check_protocol("https", "my.lab.org", "token"))
+    expect_silent(.check_protocol("http", "localhost:8080", character()))
+    expect_silent(.check_protocol("http", "localhost:8080", "token"))
+    expect_warning(
+        .check_protocol("http", "my.lab.org", character()),
+        "over http; the connection is not encrypted"
+    )
+    expect_error(
+        .check_protocol("http", "my.lab.org", "token"),
+        "Refusing to send a data access token"
+    )
+})
+
+test_that("cBioPortal keeps https unless http is requested", {
+    urls <- character()
+    local_mocked_bindings(Service = function(..., api_url) {
+        urls <<- c(urls, api_url)
+        stop("mocked Service")
+    })
+    local_mocked_bindings(.keyring_token = function(username) character())
+    local_envvar(CBIOPORTALDATA_TOKEN_GENIE = "")
+
+    expect_message(
+        expect_error(cBioPortal("http://my.lab.org"), "mocked Service"),
+        "Connecting over https"
+    )
+    expect_silent(
+        expect_error(cBioPortal("https://my.lab.org"), "mocked Service")
+    )
+    expect_silent(expect_error(
+        cBioPortal("localhost:8080", protocol = "http"), "mocked Service"
+    ))
+    expect_warning(
+        expect_error(
+            cBioPortal("my.lab.org", protocol = "http"), "mocked Service"
+        ),
+        "not encrypted"
+    )
+    expect_identical(urls, c(
+        "https://my.lab.org/api/v2/api-docs",
+        "https://my.lab.org/api/v2/api-docs",
+        "http://localhost:8080/api/v2/api-docs",
+        "http://my.lab.org/api/v2/api-docs"
+    ))
+
+    local_envvar(CBIOPORTALDATA_TOKEN_GENIE = "abc")
+    expect_error(
+        cBioPortal("genie", protocol = "http"),
+        "Refusing to send a data access token"
+    )
+    expect_error(cBioPortal("genie", protocol = "ftp"), "should be one of")
+    ## no connection was attempted for the refused calls
+    expect_length(urls, 4L)
+})
