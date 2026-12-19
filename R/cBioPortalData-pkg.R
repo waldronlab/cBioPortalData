@@ -1,5 +1,6 @@
 #' @importFrom S4Vectors isSingleString metadata metadata<- SimpleList DataFrame
 #' @importFrom SummarizedExperiment SummarizedExperiment rowData rowData<-
+#'     assay assay<-
 #' @importFrom GenomicRanges makeGRangesListFromDataFrame
 #' @importFrom Seqinfo genome genome<-
 #' @importFrom readr read_tsv type_convert

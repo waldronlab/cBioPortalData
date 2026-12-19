@@ -16,6 +16,10 @@ machine give a warning, and sending them a data access token is refused.
 
 ### New features
 
+* Add `maskUnassayedCNA` to set to `NA` the discrete copy number calls of
+genes that a sample's gene panel did not assay, using the study's gene panel
+matrix (in multi-panel studies `data_cna.txt` often holds `0`, a measured
+diploid call, for such genes)
 * Add `cBioPortalList` to list known cBioPortal instances ('msk', 'genie',
 'ccdi', 'jax', and 'kidsfirst') and their API hostnames
 * `cBioPortal` accepts a short portal name from `cBioPortalList` (e.g.,
