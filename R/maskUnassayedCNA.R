@@ -79,7 +79,7 @@
 #' @examples
 #' if (interactive()) {
 #'     cbio <- cBioPortal()
-#'     mae <- cBioDataPack("acc_tcga")
+#'     mae <- cBioDataPack("nsclc_pd1_msk_2018")
 #'     maskUnassayedCNA(mae, api = cbio)
 #' }
 #'

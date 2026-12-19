@@ -55,7 +55,7 @@ previous gene symbol). The counts of what was changed are stored in
 \examples{
 if (interactive()) {
     cbio <- cBioPortal()
-    mae <- cBioDataPack("acc_tcga")
+    mae <- cBioDataPack("nsclc_pd1_msk_2018")
     maskUnassayedCNA(mae, api = cbio)
 }
 
