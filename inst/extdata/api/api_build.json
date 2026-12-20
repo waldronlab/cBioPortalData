@@ -9,7 +9,7 @@
   },
   {
     "studyId": "all_stjude_2013",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "acbc_mskcc_2015",
@@ -41,11 +41,11 @@
   },
   {
     "studyId": "acc_tcga_pan_can_atlas_2018",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "aml_ohsu_2018",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "blca_tcga",
@@ -85,7 +85,7 @@
   },
   {
     "studyId": "angs_project_painter_2018",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "aml_target_2018_pub",
@@ -93,7 +93,7 @@
   },
   {
     "studyId": "blca_tcga_pub_2017",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "blca_tcga_pan_can_atlas_2018",
@@ -101,7 +101,7 @@
   },
   {
     "studyId": "bfn_duke_nus_2015",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "blca_cornell_2016",
@@ -109,7 +109,7 @@
   },
   {
     "studyId": "angs_painter_2020",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "blca_msk_tcga_2020",
@@ -593,11 +593,11 @@
   },
   {
     "studyId": "luad_tcga_pub",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "luad_tsp",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "lusc_tcga_pub",
@@ -617,7 +617,7 @@
   },
   {
     "studyId": "mcl_idibips_2013",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "mds_tokyo_2011",
@@ -653,7 +653,7 @@
   },
   {
     "studyId": "luad_oncosg_2020",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "mel_dfci_2019",
@@ -845,7 +845,7 @@
   },
   {
     "studyId": "panet_jhu_2011",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "pcnsl_mayo_2015",
@@ -1081,7 +1081,7 @@
   },
   {
     "studyId": "thym_tcga",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "thca_tcga",
@@ -1093,7 +1093,7 @@
   },
   {
     "studyId": "ucs_tcga",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "ucs_jhu_2014",
@@ -1141,7 +1141,7 @@
   },
   {
     "studyId": "ucs_tcga_pan_can_atlas_2018",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "uvm_tcga_pan_can_atlas_2018",
@@ -1153,7 +1153,7 @@
   },
   {
     "studyId": "uccc_nih_2017",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "vsc_cuk_2018",
@@ -1281,11 +1281,11 @@
   },
   {
     "studyId": "luad_mskimpact_2021",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "lung_pdx_msk_2021",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "mpnst_mskcc",
@@ -1353,7 +1353,7 @@
   },
   {
     "studyId": "lung_msk_mind_2020",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "egc_msk_tp53_ccr_2022",
@@ -1405,7 +1405,7 @@
   },
   {
     "studyId": "thca_tcga_pub",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "skcm_tcga_pub_2015",
@@ -1453,7 +1453,7 @@
   },
   {
     "studyId": "appendiceal_msk_2022",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "gist_msk_2022",
@@ -1529,7 +1529,7 @@
   },
   {
     "studyId": "alk_msk_2026",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "aml_stjude_2024",
@@ -1541,11 +1541,11 @@
   },
   {
     "studyId": "angs_painter_2025",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "asclc_msk_2024",
-    "api_build": true
+    "api_build": false
   },
   {
     "studyId": "astr_ut_2026",
@@ -1553,7 +1553,7 @@
   },
   {
     "studyId": "biliary_tract_adc_targets_msk_2026",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "biliary_tract_msk_2026",
@@ -1589,7 +1589,7 @@
   },
   {
     "studyId": "blca_pdx_msk_2025",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "blca_tcga_gdc",
