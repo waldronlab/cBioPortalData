@@ -296,6 +296,24 @@ cat(
 )
 ```
 
+These messages come from a build report included in the package. Each week,
+a scheduled GitHub Actions [workflow][build workflow] attempts to build a
+`MultiAssayExperiment` with `cBioPortalData` for every study in cBioPortal,
+using the genes of the `IMPACT341` panel. The results, whether each study
+built and the error if not, are copied back into the package's build report
+(`inst/extdata/api/api_build.json`) through an automated pull request. The
+report for `cBioDataPack` (`pack_build`) is from an earlier, separate build
+and is not part of the weekly run.
+
+The `studies` table obtained above with `getStudies(cbio, buildReport = TRUE)`
+includes the build status of each study:
+
+```{r build_report}
+head(studies[, c("studyId", "api_build", "pack_build")])
+```
+
+[build workflow]: https://github.com/waldronlab/cBioPortalData/actions/workflows/api_build_studies.yml
+
 ### Manual downloads
 
 For this reason, we have also provided the `downloadStudy`, `untarStudy`, and
