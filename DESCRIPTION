@@ -63,5 +63,6 @@ Collate:
     'cBioPortalData-pkg.R'
     'cBioPortalData.R'
     'cache.R'
+    'maskUnassayedCNA.R'
     'portals.R'
 Config/roxygen2/version: 8.1.2

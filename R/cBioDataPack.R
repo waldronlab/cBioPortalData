@@ -430,12 +430,14 @@ loadStudy <- function(
     mdat <- c(mdat,
         unmapped = explist[names(explist) != unique(gmap[["assay"]])])
 
-    MultiAssayExperiment(
+    mae <- MultiAssayExperiment(
         experiments = explist,
         colData = coldata,
         sampleMap = gmap,
         metadata = mdat
     )
+    .adviseCNAPanels(mae)
+    mae
 }
 
 .get_build_result <- function(
@@ -523,7 +525,7 @@ loadStudy <- function(
 #'   object
 #'
 #' @seealso <https://www.cbioportal.org/datasets>, [cBioPortalData],
-#'   [removePackCache]
+#'   [removePackCache], [maskUnassayedCNA]
 #'
 #' @author Levi Waldron, Marcel R., Ino dB.
 #' @include utils.R

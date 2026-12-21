@@ -94,7 +94,7 @@ mae <- cBioDataPack("acc_tcga")
 }
 \seealso{
 \url{https://www.cbioportal.org/datasets}, \link{cBioPortalData},
-\link{removePackCache}
+\link{removePackCache}, \link{maskUnassayedCNA}
 }
 \author{
 Levi Waldron, Marcel R., Ino dB.

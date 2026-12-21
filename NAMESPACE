@@ -21,6 +21,7 @@ export(getGenePanelMolecular)
 export(getSampleInfo)
 export(getStudies)
 export(loadStudy)
+export(maskUnassayedCNA)
 export(molecularData)
 export(molecularProfiles)
 export(mutationData)
@@ -73,8 +74,10 @@ importFrom(Seqinfo,
   genome
 )
 importFrom(SummarizedExperiment,
+  "assay<-",
   "rowData<-",
   SummarizedExperiment,
+  assay,
   rowData
 )
 importFrom(TCGAutils,
