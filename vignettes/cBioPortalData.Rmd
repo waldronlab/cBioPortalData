@@ -225,6 +225,64 @@ not able to be integrated in the `MultiAssayExperiment`.
 metadata(acc)
 ```
 
+### Unassayed genes in multi-panel copy number data
+
+Many clinical studies sequence samples with more than one targeted gene panel,
+for example successive versions of MSK-IMPACT. In these studies, the discrete
+copy number file (`data_cna.txt`) often holds `0` for genes that a sample's
+panel did not include. In the cBioPortal file format, `0` is a measured
+diploid call, so those samples appear unaltered for genes that were never
+sequenced. `cBioDataPack` keeps each sample's panel in
+`metadata(mae)[["gene_panel_matrix"]]`, and shows a message when the samples
+of the `cna` assay were profiled with different panels. It does not change
+the data.
+
+`maskUnassayedCNA` sets those calls to `NA`. It obtains each panel's gene list
+from the API with `getGenePanel` (or from the `panelGenes` argument) and
+stores a summary of what it changed in the metadata. In the small example
+below, `MTAP` and `AGO2` are not on `IMPACT341`. The `0`s of `AGO2` in the
+`IMPACT341` samples become `NA`; `MTAP` is kept because sample `S2` has a
+non-zero call for it (see `aliasGuard` below):
+
+```{r mask_cna_toy}
+cna <- matrix(
+    c(0L, 0L, 1L, 0L, -2L, 0L, 0L, 0L, 2L), nrow = 3, byrow = TRUE,
+    dimnames = list(c("KRAS", "MTAP", "AGO2"), c("S1", "S2", "S3"))
+)
+toy <- MultiAssayExperiment(
+    experiments = ExperimentList(
+        cna = SummarizedExperiment::SummarizedExperiment(cna)
+    ),
+    metadata = list(gene_panel_matrix = S4Vectors::DataFrame(
+        SAMPLE_ID = c("S1", "S2", "S3"),
+        cna = c("IMPACT341", "IMPACT341", "IMPACT468")
+    ))
+)
+panels <- list(
+    IMPACT341 = "KRAS",
+    IMPACT468 = c("KRAS", "MTAP", "AGO2")
+)
+toy <- maskUnassayedCNA(toy, panelGenes = panels)
+SummarizedExperiment::assay(toy[["cna"]])
+metadata(toy)[["cna_panel_mask_summary"]][["panelsProcessed"]]
+```
+
+For a study from cBioPortal, the gene lists come from the API:
+
+```{r mask_cna, eval=FALSE}
+nsclc <- cBioDataPack("nsclc_pd1_msk_2018", ask = FALSE)
+nsclc <- maskUnassayedCNA(nsclc, api = cbio)
+summ <- metadata(nsclc)[["cna_panel_mask_summary"]]
+summ[["panelsProcessed"]]
+```
+
+Only genes on at least one of the study's panels are masked; rows on none of
+them are usually older gene symbols (e.g., `MLL2` for `KMT2D`) and are listed
+in `summ[["genesOnNoPanel"]]`. With `aliasGuard = TRUE` (default), a gene with
+a non-zero call in samples whose panel lacks it is left unchanged for that
+panel, since the call shows the gene was measured. See `?maskUnassayedCNA`
+for details.
+
 ### Build prompts
 
 You will also get a message for `studyId`s whose data has not been fully
