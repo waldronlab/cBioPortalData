@@ -30,7 +30,7 @@ Imports:
     methods,
     readr,
     RaggedExperiment,
-    RTCGAToolbox (>= 2.19.7),
+    RTCGAToolbox (>= 2.99.0),
     S4Vectors,
     SummarizedExperiment,
     stats,
