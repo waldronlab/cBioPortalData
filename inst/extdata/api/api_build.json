@@ -9,7 +9,7 @@
   },
   {
     "studyId": "all_stjude_2013",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "acbc_mskcc_2015",
@@ -41,7 +41,7 @@
   },
   {
     "studyId": "acc_tcga_pan_can_atlas_2018",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "aml_ohsu_2018",
@@ -85,7 +85,7 @@
   },
   {
     "studyId": "angs_project_painter_2018",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "aml_target_2018_pub",
@@ -101,7 +101,7 @@
   },
   {
     "studyId": "bfn_duke_nus_2015",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "blca_cornell_2016",
@@ -653,7 +653,7 @@
   },
   {
     "studyId": "luad_oncosg_2020",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "mel_dfci_2019",
@@ -1081,7 +1081,7 @@
   },
   {
     "studyId": "thym_tcga",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "thca_tcga",
@@ -1093,7 +1093,7 @@
   },
   {
     "studyId": "ucs_tcga",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "ucs_jhu_2014",
@@ -1153,7 +1153,7 @@
   },
   {
     "studyId": "uccc_nih_2017",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "vsc_cuk_2018",
@@ -1265,7 +1265,7 @@
   },
   {
     "studyId": "luad_mskcc_2015",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "hnc_mskcc_2016",
@@ -1285,7 +1285,7 @@
   },
   {
     "studyId": "lung_pdx_msk_2021",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "mpnst_mskcc",
@@ -1405,7 +1405,7 @@
   },
   {
     "studyId": "thca_tcga_pub",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "skcm_tcga_pub_2015",
@@ -1529,7 +1529,7 @@
   },
   {
     "studyId": "alk_msk_2026",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "aml_stjude_2024",
@@ -1541,11 +1541,11 @@
   },
   {
     "studyId": "angs_painter_2025",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "asclc_msk_2024",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "astr_ut_2026",
@@ -1557,7 +1557,7 @@
   },
   {
     "studyId": "biliary_tract_msk_2026",
-    "api_build": false
+    "api_build": true
   },
   {
     "studyId": "bladder_aubmc_2026",
@@ -2217,6 +2217,10 @@
   },
   {
     "studyId": "sclc_uc_2024",
+    "api_build": false
+  },
+  {
+    "studyId": "aml_target_gdc",
     "api_build": false
   }
 ]
