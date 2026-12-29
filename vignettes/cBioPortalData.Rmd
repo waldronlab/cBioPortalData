@@ -329,11 +329,12 @@ inconsistencies in the data in the cBioPortal [data repository][].
 
 In cases where a download is interrupted, the user may experience a corrupt
 cache. The user can clear the cache for a particular study by using the
-`removeCache` function. Note that this function only works for data downloaded
-through the `cBioDataPack` function.
+`removePackCache` function. By default, it only shows the cache record; use
+`dry.run = FALSE` to remove it. Note that this function only works for data
+downloaded through the `cBioDataPack` function.
 
 ```{r remove_cache, eval=FALSE}
-removeCache("laml_tcga")
+removePackCache("laml_tcga", dry.run = FALSE)
 ```
 
 ### cBioPortalData
