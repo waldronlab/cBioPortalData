@@ -40,6 +40,8 @@ the `CBIOPORTALDATA_TOKEN_<PORTAL>` environment variable (e.g.,
 
 ### Bug fixes and minor improvements
 
+* `removePackCache` finds and removes the tarballs cached by `cBioDataPack` and
+`downloadStudy`. Previously, it reported "No record found" for cached studies.
 * `cBioPortal` errors informatively when an instance requires a data access
 token or when the `hostname` serves a web page instead of the API
 * `molecularProfiles` and `genePanels` return empty tables with the expected

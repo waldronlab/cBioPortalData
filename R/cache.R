@@ -9,13 +9,19 @@
     file.exists(bfcrpath(bfc, rname, exact = TRUE))
 }
 
+## downloadStudy() caches tarballs under their full URL
+.study_url <- function(cancer_study_id) {
+    paste0(
+        getOption("cBio_URL", .CBIOPORTAL_DATA_URL), cancer_study_id, ".tar.gz"
+    )
+}
+
 .checkSize <- function(cancer_study_id) {
 
-    bfc <- .get_cache()
-    study_file <- bfcquery(
-        bfc, cancer_study_id, "rname", exact = TRUE)$rpath
+    URL <- .study_url(cancer_study_id)
 
-    URL <- paste0("http://download.cbioportal.org/", cancer_study_id, ".tar.gz")
+    bfc <- .get_cache()
+    study_file <- bfcquery(bfc, URL, "rname", exact = TRUE)[["rpath"]]
 
     header <- httr::HEAD(URL)$headers
     header_bytes <- as.numeric(header$`content-length`)
@@ -112,7 +118,9 @@ setCache <-
 #' @export
 removePackCache <- function(cancer_study_id, dry.run = TRUE) {
     bfc <- .get_cache()
-    rid <- bfcquery(bfc, cancer_study_id, "rname", exact = TRUE)$rid
+    rid <- bfcquery(
+        bfc, .study_url(cancer_study_id), "rname", exact = TRUE
+    )[["rid"]]
     if (!length(rid)) {
         message("No record found: ", cancer_study_id, ".tar.gz")
     } else if (dry.run) {
