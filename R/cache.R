@@ -5,32 +5,11 @@
     BiocFileCache(cache = cache)
 }
 
-.cache_exists <- function(bfc, rname) {
-    file.exists(bfcrpath(bfc, rname, exact = TRUE))
-}
-
 ## downloadStudy() caches tarballs under their full URL
 .study_url <- function(cancer_study_id) {
     paste0(
         getOption("cBio_URL", .CBIOPORTAL_DATA_URL), cancer_study_id, ".tar.gz"
     )
-}
-
-.checkSize <- function(cancer_study_id) {
-
-    URL <- .study_url(cancer_study_id)
-
-    bfc <- .get_cache()
-    study_file <- bfcquery(bfc, URL, "rname", exact = TRUE)[["rpath"]]
-
-    header <- httr::HEAD(URL)$headers
-    header_bytes <- as.numeric(header$`content-length`)
-
-    local_bytes <- file.size(study_file)
-
-    message("url: ", header_bytes, " vs. local: ", local_bytes)
-
-    identical(header_bytes, local_bytes)
 }
 
 #' @name cBioCache
@@ -129,42 +108,4 @@ removePackCache <- function(cancer_study_id, dry.run = TRUE) {
         bfcremove(bfc, rid)
         message("Cache record: ", cancer_study_id, ".tar.gz removed")
     }
-}
-
-.getHashCache <- function(hashtag) {
-    bfc <- .get_cache()
-    rid <- bfcquery(bfc, hashtag, "rname", exact = TRUE)$rid
-    if (!length(rid))
-        bfcnew(bfc, hashtag, ext = ".rda")
-    else
-        bfcrpath(bfc, hashtag, "rname", exact = TRUE)
-}
-
-.molDataCache <-
-    function(api, studyId = NA_character_, genePanelId = NA_character_,
-    genes = NA_character_, molecularProfileIds = NULL,
-    by = c("entrezGeneId", "hugoGeneSymbol"),
-    sampleListId = NULL, sampleIds = NULL)
-{
-    if (!is.null(sampleListId))
-        sampleIds <- samplesInSampleLists(api, sampleListId)[[1L]]
-    else if (is.null(sampleIds))
-        sampleIds <- allSamples(api, studyId)[["sampleId"]]
-
-    feats <- queryGeneTable(
-        api = api, by = by, genes = genes, genePanelId = genePanelId
-    )
-    digi <- digest::digest(
-        list("getDataByGenes", api, studyId, feats[["entrezGeneId"]], sampleIds)
-    )
-    .getHashCache(digi)
-}
-
-.clinDataCache <- function(api, studyId = NA_character_) {
-    if (missing(api))
-        stop("Provide a valid 'api' from 'cBioPortal()'")
-
-    studyId <- force(studyId)
-    digi <- digest::digest(list("clinicalData", api, studyId))
-    .getHashCache(digi)
 }
