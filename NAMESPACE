@@ -48,14 +48,10 @@ importFrom(BiocBaseUtils,
 importFrom(BiocFileCache,
   BiocFileCache,
   bfcadd,
-  bfccache,
-  bfcdownload,
   bfcinfo,
-  bfcnew,
   bfcquery,
   bfcremove,
-  bfcrpath,
-  bfcupdate
+  bfcrpath
 )
 importFrom(GenomicRanges,makeGRangesListFromDataFrame)
 importFrom(MultiAssayExperiment,

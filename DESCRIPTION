@@ -21,7 +21,6 @@ Depends: R (>= 4.5.0),
 Imports:
     BiocBaseUtils,
     BiocFileCache (>= 1.5.3),
-    digest,
     dplyr,
     Seqinfo,
     GenomicRanges,
