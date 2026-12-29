@@ -69,14 +69,12 @@ from the cBioPortal API, refer to the \code{cBioPortalData} function.
 }
 \section{cBio_URL}{
 
-The \code{cBioDataPack} function accesses data from the \code{cBio_URL} option.
-By default, it points to an Amazon S3 bucket location. Previously, it
-pointed to 'http://download.cbioportal.org'. This recent change
-(> 2.1.17) should provide faster and more reliable downloads for all users.
-See the URL using \code{cBioPortalData:::.CBIOPORTAL_DATA_URL}. This can be
-changed if there are mirrors that host this data by setting the \code{cBio_URL}
-option with \code{getOption("cBio_URL", "https://some.url.com/")} before running
-the function.
+The \code{cBioDataPack} function downloads study tarballs from the location in the
+\code{cBio_URL} option. When the option is not set, it uses
+\url{https://datahub.assets.cbioportal.org/}. To use a mirror that hosts the same
+\verb{<study_id>.tar.gz} files, set the option with
+\code{options(cBio_URL = "https://some.url.com/")} before running the function.
+The URL must end with a slash.
 
 Study tarballs are only available for studies on the public cBioPortal
 (\url{https://www.cbioportal.org}). For other instances listed in

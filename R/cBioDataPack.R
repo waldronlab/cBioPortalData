@@ -203,9 +203,9 @@ cbioportal2clinicaldf <- function(files) {
 #'   from remote location
 #'
 #' @param url_location `character(1)` (default
-#'   "https://cbioportal-datahub.s3.amazonaws.com") the URL location for
-#'   downloading packaged data. Can be set using the 'cBio_URL' option (see
-#'   `?cBioDataPack` for more details)
+#'   "https://datahub.assets.cbioportal.org/") the URL location for downloading
+#'   packaged data, including the trailing slash. Can be set using the
+#'   'cBio_URL' option (see `?cBioDataPack` for more details)
 #'
 #' @param names.field `character()` Possible column names for the column that
 #'   will used to label ranges for data such as mutations or copy number
@@ -504,14 +504,12 @@ loadStudy <- function(
 #' from the cBioPortal API, refer to the `cBioPortalData` function.
 #'
 #' @section cBio_URL:
-#' The `cBioDataPack` function accesses data from the `cBio_URL` option.
-#' By default, it points to an Amazon S3 bucket location. Previously, it
-#' pointed to 'http://download.cbioportal.org'. This recent change
-#' (> 2.1.17) should provide faster and more reliable downloads for all users.
-#' See the URL using `cBioPortalData:::.CBIOPORTAL_DATA_URL`. This can be
-#' changed if there are mirrors that host this data by setting the `cBio_URL`
-#' option with `getOption("cBio_URL", "https://some.url.com/")` before running
-#' the function.
+#' The `cBioDataPack` function downloads study tarballs from the location in the
+#' `cBio_URL` option. When the option is not set, it uses
+#' <https://datahub.assets.cbioportal.org/>. To use a mirror that hosts the same
+#' `<study_id>.tar.gz` files, set the option with
+#' `options(cBio_URL = "https://some.url.com/")` before running the function.
+#' The URL must end with a slash.
 #'
 #' Study tarballs are only available for studies on the public cBioPortal
 #' (<https://www.cbioportal.org>). For other instances listed in

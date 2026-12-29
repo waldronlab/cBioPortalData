@@ -35,9 +35,9 @@ location.}
 from remote location}
 
 \item{url_location}{\code{character(1)} (default
-"https://cbioportal-datahub.s3.amazonaws.com") the URL location for
-downloading packaged data. Can be set using the 'cBio_URL' option (see
-\code{?cBioDataPack} for more details)}
+"https://datahub.assets.cbioportal.org/") the URL location for downloading
+packaged data, including the trailing slash. Can be set using the
+'cBio_URL' option (see \code{?cBioDataPack} for more details)}
 
 \item{ask}{\code{logical(1)} Whether to prompt the the user before downloading and
 loading study \code{MultiAssayExperiment} that is not currently building based
