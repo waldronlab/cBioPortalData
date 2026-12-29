@@ -7,8 +7,7 @@ verification was turned off (`ssl_verifypeer = 0`), which left connections and
 data access tokens open to interception. For self-hosted instances with
 self-signed or internal certificates, set
 `options(cBioPortalData.ssl_verify = FALSE)` to turn verification off (with a
-warning). Because the connection settings are part of the API object, data
-previously cached by `cBioPortalData` is downloaded again once.
+warning).
 * `cBioPortal` only accepts 'https' (default) or 'http' as the `protocol`. A
 URL `hostname` starting with 'http://' still connects over https; http must be
 requested with `protocol = "http"`. Over http, hosts other than the local
