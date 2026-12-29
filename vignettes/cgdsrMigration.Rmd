@@ -38,7 +38,7 @@ library(cBioPortalData)
 
 Here we show the default inputs to the cBioPortal function for clarity.
 
-```{r cbioportal_setup, comment=FALSE, warning=FALSE, message=FALSE}
+```{r cbioportal_setup, warning=FALSE, message=FALSE}
 cbio <- cBioPortal(
     hostname = "www.cbioportal.org",
     protocol = "https",
